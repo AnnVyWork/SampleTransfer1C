@@ -6,5 +6,8 @@
 		<Subsystem>Subsystem.ТоварныеЗапасы</Subsystem>
 		<Subsystem>Subsystem.Финансы</Subsystem>
 		<Subsystem>Subsystem.Предприятие</Subsystem>
+		<Subsystem>48dcedb5-8a24-436e-b5de-902678cdfe67</Subsystem>
+		<Subsystem>Subsystem.ПередачаОбразцов</Subsystem>
+		<Subsystem>Subsystem.СтандартныеПодсистемы</Subsystem>
 	</SubsystemsOrder>
 </CommandInterface>
