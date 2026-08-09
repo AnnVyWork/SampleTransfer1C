@@ -1,0 +1,29 @@
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# Временные файлы
+*.tmp
+*.bak
+*.log
+*.lock
+~*
+
+# Файловые базы и поставки 1С
+*.1CD
+*.cf
+*.cfu
+*.dt
+1Cv8Log/
+
+# Результаты сборки и тестирования
+build/
+out/
+temp/
+tmp/
+allure-results/
+allure-report/
+
+# Системные файлы
+Thumbs.db
+.DS_Store
