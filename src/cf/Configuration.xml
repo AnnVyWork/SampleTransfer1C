@@ -683,6 +683,10 @@
 			<Role>СохранениеДанныхПользователя</Role>
 			<Role>УдаленныйДоступБазоваяФункциональность</Role>
 			<Role>ЧтениеВнешнихПользователей</Role>
+			<Role>МенеджерПередачиОбразцов</Role>
+			<Role>СогласующийПередачиОбразцов</Role>
+			<Role>КладовщикПередачиОбразцов</Role>
+			<Role>ЧтениеДанныхПередачиОбразцов</Role>
 			<CommonTemplate>ДрайверСканераШтрихкодов</CommonTemplate>
 			<CommonTemplate>КомпонентаПечатиШтрихкодовWindows32</CommonTemplate>
 			<CommonTemplate>КомпонентаПечатиШтрихкодовWindows64</CommonTemplate>

@@ -27,6 +27,10 @@
 				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.RabbitMQИнтеграция</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">CommonModule.ОбработкаСобытийИнтеграции</xr:Item>
 				<xr:Item xsi:type="xr:MDObjectRef">ScheduledJob.ОбработкаСобытийИнтеграцииRabbitMQ</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.МенеджерПередачиОбразцов</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.СогласующийПередачиОбразцов</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.КладовщикПередачиОбразцов</xr:Item>
+				<xr:Item xsi:type="xr:MDObjectRef">Role.ЧтениеДанныхПередачиОбразцов</xr:Item>
 			</Content>
 		</Properties>
 		<ChildObjects/>

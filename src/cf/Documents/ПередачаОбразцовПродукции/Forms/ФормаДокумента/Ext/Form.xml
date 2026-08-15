@@ -5,24 +5,88 @@
 	<RepostOnWrite>true</RepostOnWrite>
 	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
 		<ChildItems>
-			<Button name="ФормаПечатьАкта" id="104">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ПечатьАкта</CommandName>
-				<ExtendedTooltip name="ФормаПечатьАктаРасширеннаяПодсказка" id="105"/>
-			</Button>
-			<Button name="ФормаЛистКомплектации" id="124">
-				<Type>CommandBarButton</Type>
-				<CommandName>Form.Command.ЛистКомплектации</CommandName>
-				<ExtendedTooltip name="ФормаЛистКомплектацииРасширеннаяПодсказка" id="125"/>
-			</Button>
 			<Button name="ФормаОтправитьСобытияИнтеграции" id="126">
 				<Type>CommandBarButton</Type>
 				<Visible>false</Visible>
 				<CommandName>Form.Command.ОтправитьСобытияИнтеграции</CommandName>
 				<ExtendedTooltip name="ФормаОтправитьСобытияИнтеграцииРасширеннаяПодсказка" id="127"/>
 			</Button>
+			<ButtonGroup name="Печать" id="182">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Печать</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Печать</v8:content>
+					</v8:item>
+				</ToolTip>
+				<Representation>Compact</Representation>
+				<ExtendedTooltip name="ПечатьРасширеннаяПодсказка" id="183"/>
+				<ChildItems>
+					<Button name="ФормаПечатьАкта" id="104">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ПечатьАкта</CommandName>
+						<ExtendedTooltip name="ФормаПечатьАктаРасширеннаяПодсказка" id="105"/>
+					</Button>
+					<Button name="ФормаЛистКомплектации" id="124">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ЛистКомплектации</CommandName>
+						<ExtendedTooltip name="ФормаЛистКомплектацииРасширеннаяПодсказка" id="125"/>
+					</Button>
+				</ChildItems>
+			</ButtonGroup>
+			<Popup name="Согласование" id="184">
+				<Title>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Согласование</v8:content>
+					</v8:item>
+				</Title>
+				<ToolTip>
+					<v8:item>
+						<v8:lang>ru</v8:lang>
+						<v8:content>Согласование</v8:content>
+					</v8:item>
+				</ToolTip>
+				<ExtendedTooltip name="СогласованиеРасширеннаяПодсказка" id="185"/>
+				<ChildItems>
+					<Button name="ФормаОтправитьНаСогласование" id="186">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ОтправитьНаСогласование</CommandName>
+						<ExtendedTooltip name="ФормаОтправитьНаСогласованиеРасширеннаяПодсказка" id="187"/>
+					</Button>
+					<Button name="ФормаСогласовать" id="188">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.Согласовать</CommandName>
+						<ExtendedTooltip name="ФормаСогласоватьРасширеннаяПодсказка" id="189"/>
+					</Button>
+					<Button name="ФормаОтклонить" id="192">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.Отклонить</CommandName>
+						<ExtendedTooltip name="ФормаОтклонитьРасширеннаяПодсказка" id="193"/>
+					</Button>
+					<Button name="ФормаВернутьВЧерновик" id="190">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ВернутьВЧерновик</CommandName>
+						<ExtendedTooltip name="ФормаВернутьВЧерновикРасширеннаяПодсказка" id="191"/>
+					</Button>
+					<Button name="ФормаВыдатьОбразцы" id="194">
+						<Type>CommandBarButton</Type>
+						<CommandName>Form.Command.ВыдатьОбразцы</CommandName>
+						<ExtendedTooltip name="ФормаВыдатьОбразцыРасширеннаяПодсказка" id="195"/>
+					</Button>
+				</ChildItems>
+			</Popup>
 		</ChildItems>
 	</AutoCommandBar>
+	<Events>
+		<Event name="AfterWriteAtServer">ПослеЗаписиНаСервере</Event>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
 	<ChildItems>
 		<UsualGroup name="Шапка" id="1">
 			<Title>
@@ -286,6 +350,81 @@
 				</v8:item>
 			</ToolTip>
 			<Action>ОтправитьСобытияИнтеграции</Action>
+		</Command>
+		<Command name="ОтправитьНаСогласование" id="4">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить на согласование</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправить на согласование</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ОтправитьНаСогласование</Action>
+		</Command>
+		<Command name="Согласовать" id="5">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Согласовать</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Согласовать</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Согласовать</Action>
+		</Command>
+		<Command name="Отклонить" id="6">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отклонить</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отклонить</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>Отклонить</Action>
+		</Command>
+		<Command name="ВернутьВЧерновик" id="7">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вернуть в черновик</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вернуть в черновик</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВернутьВЧерновик</Action>
+		</Command>
+		<Command name="ВыдатьОбразцы" id="8">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выдать образцы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выдать образцы</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ВыдатьОбразцы</Action>
 		</Command>
 	</Commands>
 	<CommandInterface>
