@@ -1,0 +1,40 @@
+@startuml c4_context
+
+title C4. Системный контекст
+
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing true
+skinparam roundcorner 18
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam ArrowColor #746A7F
+skinparam ArrowThickness 2
+skinparam actorBorderColor #6F2DBD
+skinparam actorFontColor #241735
+skinparam rectangleBorderColor #6F2DBD
+skinparam rectangleFontColor #241735
+
+actor "Менеджер" as manager
+actor "Согласующий" as approver
+actor "Кладовщик" as storekeeper
+actor "Получатель\nобразцов" as recipient
+
+rectangle "Учет передачи образцов\n\nПодсистема 1С\nРолевой маршрут\nДвижения и печать\nTransactional Outbox" as sampleTransfer #F3ECFA
+
+rectangle "RabbitMQ\n\nМаршрутизация\nинтеграционных событий" as rabbitmq #FFF6D6
+
+rectangle "Внешняя система\n\nПотребитель события\nSampleTransferCompleted" as externalSystem #E8F2FB
+
+manager --> sampleTransfer : Оформляет передачу\n1С UI
+approver --> sampleTransfer : Согласует передачу\n1С UI
+storekeeper --> sampleTransfer : Оформляет выдачу\n1С UI
+
+sampleTransfer --> recipient : Формирует печатный\nакт передачи
+
+sampleTransfer --> rabbitmq : SampleTransferCompleted\nAMQP
+
+rabbitmq --> externalSystem : Доставка\nинтеграционного события
+
+@enduml

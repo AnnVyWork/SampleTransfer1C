@@ -1,0 +1,40 @@
+@startuml c4_container
+
+title C4. Контейнеры решения
+
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing true
+skinparam roundcorner 18
+skinparam defaultFontName Arial
+skinparam defaultFontSize 16
+skinparam ArrowColor #746A7F
+skinparam ArrowThickness 2
+skinparam rectangleBorderColor #6F2DBD
+skinparam rectangleFontColor #241735
+skinparam packageBorderColor #6F2DBD
+skinparam packageBackgroundColor #F7F3FB
+
+actor "Пользователи\n\nМенеджер\nСогласующий\nКладовщик" as users
+
+package "Система: Учет передачи образцов" {
+
+    rectangle "Клиент 1С\n\nУправляемые формы\nКоманды по ролям\nПечать" as client #F3ECFA
+
+    rectangle "Сервер 1С\n\nПроверка переходов\nПроведение документа\nИстория статусов\nФормирование JSON\nОбработка Outbox\nПовторные попытки отправки" as server #F3ECFA
+
+    database "Информационная база\n\nДокументы и справочники\nРегистры движений\nИстория статусов\nСобытия Outbox" as db #E8F2FB
+}
+
+rectangle "RabbitMQ\n\nExchange\nQueue\nRouting key" as rabbitmq #FFF6D6
+
+users --> client : Работают с подсистемой\n1С UI
+
+client --> server : Вызывает серверную\nбизнес-логику
+
+server --> db : Чтение / запись
+
+server --> rabbitmq : Отправляет события\nиз Outbox\nAMQP
+
+@enduml

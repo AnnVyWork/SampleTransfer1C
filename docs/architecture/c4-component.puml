@@ -1,0 +1,58 @@
+@startuml c4_component
+
+title C4. Компоненты серверной логики 1С
+
+left to right direction
+
+skinparam backgroundColor white
+skinparam shadowing true
+skinparam roundcorner 18
+skinparam defaultFontName Arial
+skinparam defaultFontSize 15
+skinparam ArrowColor #746A7F
+skinparam ArrowThickness 2
+skinparam rectangleBorderColor #6F2DBD
+skinparam rectangleFontColor #241735
+skinparam packageBorderColor #6F2DBD
+skinparam packageBackgroundColor #F7F3FB
+
+rectangle "Форма документа\n\nКоманды\nДанные\nПечать" as form #E8F2FB
+
+package "Контейнер: Сервер 1С" {
+
+    rectangle "Управление статусами\n\nДопустимые переходы\nРолевые команды\nИстория изменений" as statuses #F3ECFA
+
+    rectangle "Проведение документа\n\nПроверка остатков\nРасход ТоварныхЗапасов\nЗапись ВыданныхОбразцов" as posting #F3ECFA
+
+    rectangle "Печатные формы\n\nАкт передачи\nЛист комплектации" as printForms #F3ECFA
+
+    rectangle "Transactional Outbox\n\nJSON события\nИдентификатор события\nСтатус и число попыток" as outbox #F3ECFA
+
+    rectangle "Обработчик очереди\n\nВыборка ожидающих событий\nПовторные попытки отправки" as queueHandler #F3ECFA
+}
+
+database "Информационная база\n\nИстория статусов\nДвижения\nСобытия Outbox" as db #E8F2FB
+
+rectangle "RabbitMQ\n\nExchange / Queue\nRouting key" as rabbitmq #FFF6D6
+
+form --> statuses : Команды по ролям
+form --> posting : Провести / выдать
+form --> printForms : Печать
+
+statuses --> posting : Разрешает переход\nСогласована → Выдана
+
+statuses --> db : Записывает\nисторию статусов
+
+posting --> db : Записывает движения
+
+posting --> outbox : Формирует\nинтеграционное событие
+
+outbox --> db : Сохраняет событие
+
+outbox --> queueHandler : События\nк отправке
+
+queueHandler --> db : Читает и обновляет\nсостояние событий
+
+queueHandler --> rabbitmq : SampleTransferCompleted\nAMQP
+
+@enduml

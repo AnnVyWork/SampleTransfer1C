@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:bioc="http://bpmn.io/schema/bpmn/biocolor/1.0" xmlns:color="http://www.omg.org/spec/BPMN/non-normative/color/1.0" id="Definitions_SampleTransfer" targetNamespace="http://example.com/sample-transfer">
+  <bpmn:collaboration id="Collaboration_SampleTransfer">
+    <bpmn:participant id="Participant_1C" name="Передача образцов продукции" processRef="Process_SampleTransfer" />
+    <bpmn:participant id="Participant_RabbitMQ" name="RabbitMQ" />
+    <bpmn:messageFlow id="MessageFlow_RabbitMQ" name="SampleTransferCompleted" sourceRef="Task_SendRabbitMQ" targetRef="Participant_RabbitMQ" />
+  </bpmn:collaboration>
+  <bpmn:process id="Process_SampleTransfer" name="Бесплатная передача образцов продукции" isExecutable="false">
+    <bpmn:laneSet id="LaneSet_Main">
+      <bpmn:lane id="Lane_Manager" name="Менеджер">
+        <bpmn:flowNodeRef>StartEvent_Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CreateDocument</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SendForApproval</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_ReturnToDraft</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Approver" name="Согласующий">
+        <bpmn:flowNodeRef>Task_CheckTransfer</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Gateway_Approved</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Approve</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_Reject</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_Warehouse" name="Кладовщик">
+        <bpmn:flowNodeRef>Task_IssueSamples</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane_System" name="Система 1С">
+        <bpmn:flowNodeRef>Task_WriteMovements</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_CreateOutbox</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>EndEvent_End</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Task_SendRabbitMQ</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="StartEvent_Start" name="Начало" />
+    <bpmn:userTask id="Task_CreateDocument" name="Создать и заполнить документ" />
+    <bpmn:userTask id="Task_SendForApproval" name="Отправить на согласование" />
+    <bpmn:userTask id="Task_CheckTransfer" name="Проверить передачу" />
+    <bpmn:exclusiveGateway id="Gateway_Approved" name="Передача согласована?" />
+    <bpmn:userTask id="Task_ReturnToDraft" name="Вернуть в черновик и доработать" />
+    <bpmn:sequenceFlow id="Flow_01" sourceRef="StartEvent_Start" targetRef="Task_CreateDocument" />
+    <bpmn:sequenceFlow id="Flow_02" sourceRef="Task_CreateDocument" targetRef="Task_SendForApproval" />
+    <bpmn:sequenceFlow id="Flow_03" sourceRef="Task_SendForApproval" targetRef="Task_CheckTransfer" />
+    <bpmn:sequenceFlow id="Flow_04" sourceRef="Task_CheckTransfer" targetRef="Gateway_Approved" />
+    <bpmn:sequenceFlow id="Flow_05_Yes" name="Да" sourceRef="Gateway_Approved" targetRef="Task_Approve" />
+    <bpmn:sequenceFlow id="Flow_06_No" name="Нет" sourceRef="Gateway_Approved" targetRef="Task_Reject" />
+    <bpmn:sequenceFlow id="Flow_07" sourceRef="Task_Approve" targetRef="Task_IssueSamples" />
+    <bpmn:sequenceFlow id="Flow_08" sourceRef="Task_IssueSamples" targetRef="Task_WriteMovements" />
+    <bpmn:sequenceFlow id="Flow_09" sourceRef="Task_WriteMovements" targetRef="Task_CreateOutbox" />
+    <bpmn:sequenceFlow id="Flow_10" sourceRef="Task_CreateOutbox" targetRef="Task_SendRabbitMQ" />
+    <bpmn:sequenceFlow id="Flow_11" sourceRef="Task_SendRabbitMQ" targetRef="EndEvent_End" />
+    <bpmn:sequenceFlow id="Flow_12" sourceRef="Task_Reject" targetRef="Task_ReturnToDraft" />
+    <bpmn:sequenceFlow id="Flow_13" sourceRef="Task_ReturnToDraft" targetRef="Task_SendForApproval" />
+    <bpmn:serviceTask id="Task_WriteMovements" name="Списать запасы и записать выдачу" />
+    <bpmn:serviceTask id="Task_CreateOutbox" name="Создать событие SampleTransferCompleted в Outbox" />
+    <bpmn:endEvent id="EndEvent_End" name="Завершение" />
+    <bpmn:userTask id="Task_IssueSamples" name="Выдать образцы" />
+    <bpmn:userTask id="Task_Approve" name="Согласовать" />
+    <bpmn:userTask id="Task_Reject" name="Отклонить" />
+    <bpmn:sendTask id="Task_SendRabbitMQ" name="Отправить событие в RabbitMQ">
+      <bpmn:incoming>Flow_10</bpmn:incoming>
+      <bpmn:outgoing>Flow_11</bpmn:outgoing>
+    </bpmn:sendTask>
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_SampleTransfer">
+    <bpmndi:BPMNPlane id="BPMNPlane_SampleTransfer" bpmnElement="Collaboration_SampleTransfer">
+      <bpmndi:BPMNShape id="Shape_Participant_1C" bpmnElement="Participant_1C" isHorizontal="true">
+        <dc:Bounds x="40" y="40" width="2200" height="650" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_System" bpmnElement="Lane_System" isHorizontal="true">
+        <dc:Bounds x="70" y="540" width="2170" height="150" />
+        <bpmndi:BPMNLabel />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Warehouse" bpmnElement="Lane_Warehouse" isHorizontal="true">
+        <dc:Bounds x="70" y="420" width="2170" height="120" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Approver" bpmnElement="Lane_Approver" isHorizontal="true">
+        <dc:Bounds x="70" y="185" width="2170" height="235" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Lane_Manager" bpmnElement="Lane_Manager" isHorizontal="true">
+        <dc:Bounds x="70" y="40" width="2170" height="145" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Start" bpmnElement="StartEvent_Start" bioc:stroke="#7b997c" bioc:fill="#c8e6c9" color:background-color="#c8e6c9" color:border-color="#7b997c">
+        <dc:Bounds x="110" y="92" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="109" y="128" width="39" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Create" bpmnElement="Task_CreateDocument">
+        <dc:Bounds x="180" y="70" width="155" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_SendForApproval" bpmnElement="Task_SendForApproval">
+        <dc:Bounds x="390" y="70" width="155" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_CheckTransfer" bpmnElement="Task_CheckTransfer">
+        <dc:Bounds x="620" y="220" width="155" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Gateway" bpmnElement="Gateway_Approved" isMarkerVisible="true">
+        <dc:Bounds x="830" y="235" width="50" height="50" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="819" y="197.5" width="71" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_ReturnDraft" bpmnElement="Task_ReturnToDraft">
+        <dc:Bounds x="1150" y="70" width="175" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_WriteMovements" bpmnElement="Task_WriteMovements">
+        <dc:Bounds x="1390" y="570" width="170" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_CreateOutbox" bpmnElement="Task_CreateOutbox">
+        <dc:Bounds x="1620" y="570" width="190" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_End" bpmnElement="EndEvent_End" bioc:stroke="#b28085" bioc:fill="#ffcdd2" color:background-color="#ffcdd2" color:border-color="#b28085">
+        <dc:Bounds x="2100" y="592" width="36" height="36" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2086" y="628" width="65" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_IssueSamples" bpmnElement="Task_IssueSamples">
+        <dc:Bounds x="1170" y="442" width="155" height="75" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Approve" bpmnElement="Task_Approve">
+        <dc:Bounds x="950" y="220" width="155" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Shape_Reject" bpmnElement="Task_Reject">
+        <dc:Bounds x="950" y="317" width="155" height="85" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Activity_02ceeen_di" bpmnElement="Task_SendRabbitMQ">
+        <dc:Bounds x="1860" y="570" width="170" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_Flow_01" bpmnElement="Flow_01">
+        <di:waypoint x="146" y="110" />
+        <di:waypoint x="180" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_02" bpmnElement="Flow_02">
+        <di:waypoint x="335" y="110" />
+        <di:waypoint x="390" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_03" bpmnElement="Flow_03">
+        <di:waypoint x="545" y="110" />
+        <di:waypoint x="580" y="110" />
+        <di:waypoint x="580" y="260" />
+        <di:waypoint x="620" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_04" bpmnElement="Flow_04">
+        <di:waypoint x="775" y="260" />
+        <di:waypoint x="830" y="260" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_05_Yes" bpmnElement="Flow_05_Yes">
+        <di:waypoint x="880" y="260" />
+        <di:waypoint x="950" y="260" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="900" y="245" width="13" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_06_No" bpmnElement="Flow_06_No">
+        <di:waypoint x="855" y="285" />
+        <di:waypoint x="855" y="342" />
+        <di:waypoint x="950" y="342" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="873" y="322" width="20" height="14" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_07" bpmnElement="Flow_07">
+        <di:waypoint x="1105" y="260" />
+        <di:waypoint x="1135" y="260" />
+        <di:waypoint x="1135" y="479" />
+        <di:waypoint x="1170" y="479" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_08" bpmnElement="Flow_08">
+        <di:waypoint x="1325" y="479" />
+        <di:waypoint x="1355" y="479" />
+        <di:waypoint x="1355" y="610" />
+        <di:waypoint x="1390" y="610" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_09" bpmnElement="Flow_09">
+        <di:waypoint x="1560" y="610" />
+        <di:waypoint x="1620" y="610" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_10" bpmnElement="Flow_10">
+        <di:waypoint x="1810" y="610" />
+        <di:waypoint x="1860" y="610" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_11" bpmnElement="Flow_11">
+        <di:waypoint x="2030" y="610" />
+        <di:waypoint x="2100" y="610" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_12" bpmnElement="Flow_12">
+        <di:waypoint x="1105" y="342" />
+        <di:waypoint x="1125" y="342" />
+        <di:waypoint x="1125" y="110" />
+        <di:waypoint x="1150" y="110" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Edge_Flow_13" bpmnElement="Flow_13">
+        <di:waypoint x="1237" y="70" />
+        <di:waypoint x="1237" y="55" />
+        <di:waypoint x="467" y="55" />
+        <di:waypoint x="467" y="70" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Shape_Participant_RabbitMQ" bpmnElement="Participant_RabbitMQ" isHorizontal="true">
+        <dc:Bounds x="1820" y="700" width="300" height="95" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Edge_MessageFlow_RabbitMQ" bpmnElement="MessageFlow_RabbitMQ">
+        <di:waypoint x="1945" y="650" />
+        <di:waypoint x="1945" y="700" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1976" y="660" width="87" height="27" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
