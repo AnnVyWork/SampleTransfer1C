@@ -228,7 +228,7 @@ Vanessa Automation проверяет основной пользователь�
 
 Результат сохранён в:
 
-`test-results/vanessa/vanessa-full-route-success.png`
+`test-results/vanessa/vanessa-full-route-success.jpg`
 
 История статусов и интеграционное событие проверяются средствами YAxUnit и отдельными интеграционными проверками.
 
@@ -250,7 +250,6 @@ Vanessa Automation проверяет основной пользователь�
 * `test-results/yaxunit` — результаты фактических прогонов YAxUnit;
 * `test-results/vanessa` — результаты фактических прогонов Vanessa Automation;
 * `rabbitmq` — материалы интеграции с RabbitMQ;
-* `ci` — материалы автоматизации сборки и контроля качества;
 * `docs/requirements` — требования к проекту;
 * `docs/bpmn` — BPMN-модель бизнес-процесса;
 * `docs/architecture` — архитектурные схемы C4;
