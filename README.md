@@ -1,4 +1,4 @@
-# Подсистема учёта бесплатной передачи образцов продукции
+﻿# Подсистема учёта бесплатной передачи образцов продукции
 
 Проектная работа по курсу «Архитектор 1С».
 
@@ -178,7 +178,7 @@ ER-диаграмма показывает основные сущности п�
 
 Исходники расширения YAxUnit находятся в:
 
-`tests/yaxunit`
+`src/cfe/YAXUNIT`
 
 Для подсистемы реализовано 10 автоматизированных тестов.
 
@@ -205,13 +205,13 @@ ER-диаграмма показывает основные сущности п�
 
 Результат сохранён в:
 
-`test-results/yaxunit/yaxunit-10-of-10-success.jpg`
+`docs/screenshots/yaxunit-10-of-10-success.jpg`
 
 ### Vanessa Automation
 
 Feature-файл находится в:
 
-`tests/vanessa/ПередачаОбразцовПродукции.feature`
+`features/ПередачаОбразцовПродукции.feature`
 
 Vanessa Automation проверяет основной пользовательский UI-маршрут:
 
@@ -228,7 +228,7 @@ Vanessa Automation проверяет основной пользователь�
 
 Результат сохранён в:
 
-`test-results/vanessa/vanessa-full-route-success.jpg`
+`docs/screenshots/vanessa-full-route-success.jpg`
 
 История статусов и интеграционное событие проверяются средствами YAxUnit и отдельными интеграционными проверками.
 
@@ -245,10 +245,9 @@ Vanessa Automation проверяет основной пользователь�
 Основные каталоги проекта:
 
 * `src/cf` — исходные файлы основной конфигурации 1С;
-* `tests/yaxunit` — исходники расширения YAxUnit и автоматизированные тесты;
-* `tests/vanessa` — сценарии Vanessa Automation;
-* `test-results/yaxunit` — результаты фактических прогонов YAxUnit;
-* `test-results/vanessa` — результаты фактических прогонов Vanessa Automation;
+* `src/cfe/YAXUNIT` — исходники расширения YAxUnit и автоматизированные тесты;
+* `features` — сценарии Vanessa Automation;
+* `docs/screenshots` — скриншоты работы системы и результатов автотестов;
 * `rabbitmq` — материалы интеграции с RabbitMQ;
 * `docs/requirements` — требования к проекту;
 * `docs/bpmn` — BPMN-модель бизнес-процесса;
